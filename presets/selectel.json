@@ -1,0 +1,59 @@
+{
+  "name": "Selectel CDN (GET-only, cookie-session)",
+  "version": 4,
+  "notes": "v4: реальный рабочий конфиг конкурента (+sessionIDTable/Length); слился с selectel_v2 (header-session упразднена). Сессия Xray в cookie media_sid, наша кука session_id — рядом, не конфликтует. Selectel шэдоу-банит аккаунты (живут 2-5 дней). CDN: кэш/гзип/HTTP3 выкл, ALPN без h3.",
+  "xhttp": {
+    "mode": "packet-up",
+    "path": "/storage/v4/uploadfiles/",
+    "uplinkHTTPMethod": "GET",
+    "scMaxEachPostBytes": "1536-6144",
+    "scMaxBufferedPosts": 32,
+    "scMinPostsIntervalMs": "4-18",
+    "serverMaxHeaderBytes": 32768,
+    "xPaddingPlacement": "queryInHeader",
+    "xPaddingKey": "q",
+    "xPaddingHeader": "X-Rewrite-URL",
+    "xPaddingBytes": "48-320",
+    "xPaddingMethod": "tokenish",
+    "xPaddingObfsMode": true,
+    "seqPlacement": "query",
+    "seqKey": "offset",
+    "sessionPlacement": "cookie",
+    "sessionKey": "media_sid",
+    "sessionIDPlacement": "cookie",
+    "sessionIDKey": "media_sid",
+    "sessionIDTable": "Base62",
+    "sessionIDLength": "16-32",
+    "uplinkDataPlacement": "header",
+    "uplinkDataKey": "X-Playback-Token",
+    "noSSEHeader": false
+  },
+  "headers": {
+    "Accept": "application/vnd.api+json, application/json, text/plain, */*",
+    "Pragma": "no-cache",
+    "Cache-Control": "no-cache",
+    "Cookie": "{{cookie}}",
+    "Origin": "{{domain_url}}",
+    "Referer": "{{domain_url}}",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "xmux": {
+    "cMaxReuseTimes": "36-96",
+    "maxConcurrency": "6-16",
+    "hKeepAlivePeriod": 0,
+    "hMaxRequestTimes": "320-640",
+    "hMaxReusableSecs": "720-1800"
+  },
+  "host": {
+    "fingerprint": "firefox",
+    "alpn": [
+      "h2",
+      "http/1.1"
+    ],
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0"
+  }
+}

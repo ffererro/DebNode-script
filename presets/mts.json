@@ -1,0 +1,50 @@
+{
+  "name": "МТС MWS CDN (query-session)",
+  "version": 4,
+  "notes": "v4 (восстановлен): транспорта у конкурентов нет — сборка нашей связки (GET+тело, query-session, mux 8-16) + их карточка хоста (ALPN h3,h2,http/1.1). CDN MWS: origin строго http://IP:80 (генератор поднимает :80-фронт HAProxy), ВСЕ опции выкл. ~15% доменов пула в белых списках — нерабочий домен: пересоздавай ресурс.",
+  "xhttp": {
+    "mode": "packet-up",
+    "path": "/downloads/v3/update.bin",
+    "uplinkHTTPMethod": "GET",
+    "uplinkDataPlacement": "body",
+    "noSSEHeader": true,
+    "scMaxEachPostBytes": "500000-1000000",
+    "scMinPostsIntervalMs": "50-150",
+    "scStreamUpServerSecs": "60-180",
+    "seqPlacement": "query",
+    "seqKey": "offset",
+    "sessionPlacement": "query",
+    "sessionKey": "auth",
+    "sessionIDPlacement": "query",
+    "sessionIDKey": "auth",
+    "sessionIDLength": "16-32",
+    "xPaddingPlacement": "header",
+    "xPaddingHeader": "X-Api-Key",
+    "xPaddingBytes": "16-64",
+    "xPaddingMethod": "tokenish",
+    "xPaddingObfsMode": true
+  },
+  "headers": {
+    "Accept": "*/*",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Cookie": "{{cookie}}",
+    "Origin": "{{domain_url}}",
+    "Referer": "{{domain_url}}",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin"
+  },
+  "xmux": {
+    "cMaxReuseTimes": "128-256",
+    "maxConcurrency": "8-16",
+    "hKeepAlivePeriod": 15,
+    "hMaxRequestTimes": "1000-2000",
+    "hMaxReusableSecs": "1800-3600"
+  },
+  "host": {
+    "fingerprint": "firefox",
+    "alpn": ["h3", "h2", "http/1.1"],
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0"
+  }
+}

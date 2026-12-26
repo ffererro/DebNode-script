@@ -1,0 +1,51 @@
+{
+  "name": "Beget CDN (GET-uplink, header-session)",
+  "version": 1,
+  "notes": "v1: транспорт конкурента — аплинк GET без тела, сессия в заголовке X-Upload-Token, паддинг 100-1000, xmux 16-32 (их тайминги оставлены как есть — рабочие). Кука+заголовки наши, fp firefox (у них chrome). CDN Beget: кэш выкл, методы GET/HEAD/OPTIONS, источник после создания НЕ меняется. Статус у конкурентов: тестирование.",
+  "xhttp": {
+    "mode": "packet-up",
+    "path": "/files/v2/download.dat",
+    "uplinkHTTPMethod": "GET",
+    "sessionPlacement": "header",
+    "sessionKey": "X-Upload-Token",
+    "sessionIDPlacement": "header",
+    "sessionIDKey": "X-Upload-Token",
+    "sessionIDTable": "Base62",
+    "sessionIDLength": "16-32",
+    "seqPlacement": "query",
+    "seqKey": "chunk_id",
+    "xPaddingPlacement": "queryInHeader",
+    "xPaddingKey": "hash",
+    "xPaddingHeader": "X-Client-Version",
+    "xPaddingBytes": "100-1000",
+    "xPaddingMethod": "tokenish",
+    "xPaddingObfsMode": true,
+    "noSSEHeader": false,
+    "scMaxBufferedPosts": 30,
+    "scStreamUpServerSecs": "20-80"
+  },
+  "headers": {
+    "Accept": "*/*",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Cookie": "{{cookie}}",
+    "Origin": "{{domain_url}}",
+    "Referer": "{{domain_url}}",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin"
+  },
+  "xmux": {
+    "maxConcurrency": "16-32",
+    "maxConnections": "0",
+    "cMaxReuseTimes": "1000",
+    "hMaxRequestTimes": "600-900",
+    "hMaxReusableSecs": "100",
+    "hKeepAlivePeriod": "20000"
+  },
+  "host": {
+    "fingerprint": "firefox",
+    "alpn": ["h2", "http/1.1"],
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0"
+  }
+}

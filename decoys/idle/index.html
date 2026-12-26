@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a1e26"><meta name="description" content="__BRAND_ATTR__ — спокойная браузерная игра про аквариум: кормите рыбок, собирайте монетки и украшайте подводный домик. Прогресс сохраняется в браузере, регистрация не нужна."><title>__BRAND_HTML__ — тихий аквариум</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2530'/%3E%3Cpath d='M11 33q10-14 27-12l8-9 3 13q7 3 7 8t-7 8l-3 13-8-9q-17 2-27-12Z' fill='%23f2a03d'/%3E%3Ccircle cx='41' cy='30' r='2.6' fill='%230b2530'/%3E%3Ccircle cx='15' cy='15' r='3' fill='none' stroke='%237fd8d0' stroke-width='2'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{--bg:#071419;--card:#0e2731;--card2:#123241;--ink:#e9f4f2;--muted:#98bfc4;--line:#1c3f48;--line2:#2a5763;--amber:#f2a03d;--gold:#f0c24b;--coral:#d4502e;--sand:#c9a36a;--foam:#dff3f1}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;background:radial-gradient(1100px 560px at 50% -12%,#10313b,var(--bg) 62%);color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.15;font-weight:800}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:disabled{cursor:default}svg{display:block}body.rm *{animation:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}[hidden]{display:none!important}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--amber);color:#2a1c05;padding:10px 16px;border-radius:10px;font-weight:700;transition:top .2s}.skip:focus{top:12px}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+/* Шапка */
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,20,25,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.navin{display:flex;align-items:center;gap:26px;height:72px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:.4px;color:var(--foam)}.brand svg{width:30px;height:30px;color:var(--amber)}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:14px}.navlinks a{color:var(--muted);padding:10px 2px}.navlinks a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--amber)}
+.coinline{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-weight:800;font-size:16px;color:var(--gold)}.coinline svg{width:19px;height:19px}
+/* Баннер оффлайн-бонуса */
+.away{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border-radius:14px;border:1px solid #6b4f1d;background:linear-gradient(90deg,#33270f,#241d0f);color:#ffe3ae;font-size:15px}.away b{color:#ffd97a}.away .pick{min-height:44px;padding:0 18px;border-radius:12px;background:var(--amber);color:#2a1c05;font-weight:800;font-size:14px}.away .pick:hover{background:#ffb84f}
+/* Герой с аквариумом */
+.hero{display:grid;grid-template-columns:400px 1fr;gap:40px;align-items:center;padding-top:32px;padding-bottom:20px}
+.eyebrow{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700;color:var(--amber);margin-bottom:16px}.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--amber)}
+h1{font-size:clamp(38px,4.6vw,58px);letter-spacing:-1.5px;margin-bottom:16px}h1 em{font-style:normal;color:#7fd8d0}.lead{color:var(--muted);font-size:16px;margin-bottom:18px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}.steps li{display:flex;align-items:center;gap:13px;font-size:14px;color:var(--foam)}.steps i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line2);color:var(--amber);font-style:normal;font-weight:800;font-size:14px;display:grid;place-items:center}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;background:var(--card);color:var(--muted);font-size:13px}.note svg{flex:none;width:22px;height:22px;color:var(--amber)}
+.nsbox{margin-top:20px;border:1px dashed var(--line2);border-radius:16px;background:var(--card);padding:18px}.nsbox h2{font-size:20px;margin-bottom:10px}.nsbox p{color:var(--muted);font-size:14px;margin-bottom:12px}.nsart{border-radius:12px;overflow:hidden;border:1px solid var(--line2)}.nsart svg{width:100%;height:auto;display:block}
+/* Аквариум */
+#tank{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:linear-gradient(180deg,#1c6a7e 0%,#115062 44%,#0a2e3a 100%);box-shadow:inset 0 0 0 1px #2c6a7c,inset 0 -16px 34px rgba(0,0,0,.38),0 22px 44px -20px rgba(0,0,0,.75)}
+.rays{position:absolute;inset:-20% -10%;pointer-events:none;overflow:hidden}.rays:before,.rays:after{content:'';position:absolute;top:-10%;bottom:8%;width:22%;background:linear-gradient(180deg,rgba(215,245,250,.14),rgba(215,245,250,0) 78%);transform:skewX(-18deg)}.rays:before{left:22%}.rays:after{left:52%;width:14%}
+body:not(.rm) .rays:before{animation:sway 11s ease-in-out infinite alternate}body:not(.rm) .rays:after{animation:sway 13s ease-in-out -4s infinite alternate-reverse}@keyframes sway{from{transform:skewX(-18deg) translateX(-16px)}to{transform:skewX(-14deg) translateX(18px)}}
+.surf{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,rgba(235,250,252,.2),rgba(235,250,252,0));pointer-events:none}
+.bub{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.07) 62%,transparent 74%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38);opacity:0;pointer-events:none;animation:rise 12s linear infinite}
+@keyframes rise{0%{top:104%;opacity:0}12%{opacity:.95}86%{opacity:.65}100%{top:-6%;opacity:0}}
+.b1{left:9%;animation-duration:10s;width:5px;height:5px}.b2{left:22%;animation-duration:13s;animation-delay:-6s}.b3{left:47%;animation-duration:9s;animation-delay:-3s;width:5px;height:5px}.b4{left:63%;animation-duration:14s;animation-delay:-9s}.b5{left:78%;animation-duration:11s;animation-delay:-5s;width:5px;height:5px}.b6{left:90%;animation-duration:12.5s;animation-delay:-2s;width:6px;height:6px}.b7{left:33%;animation-duration:15s;animation-delay:-11s;width:4px;height:4px}.b8{left:70%;animation-duration:10.5s;animation-delay:-7.5s;width:6px;height:6px}.b9{left:55%;animation-duration:13.5s;animation-delay:-1s;width:4px;height:4px}
+.sand{position:absolute;left:0;bottom:0;width:100%;height:18%;pointer-events:none}
+.plants{position:absolute;left:0;bottom:0;width:100%;height:46%;pointer-events:none}
+.decor{position:absolute;bottom:2.5%;transform:translateX(-50%);width:15%;min-width:74px;max-width:132px;pointer-events:none}.decor svg{width:100%;height:auto}
+#fishLayer,#flakeLayer,#fxLayer{position:absolute;inset:0;pointer-events:none}
+.fish{position:absolute;left:0;top:0;will-change:transform}.fish svg{display:block;width:100%;transform:scaleX(var(--d,1));transition:transform .22s ease}
+.fish .t{transform-box:view-box;transform-origin:15px 28px;animation:wag .5s ease-in-out infinite alternate}.fish .pf{transform-box:fill-box;transform-origin:center;animation:flap .62s ease-in-out infinite alternate}.fish .glow{animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}@keyframes flap{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}@keyframes glow{from{opacity:.5}to{opacity:1}}
+.swayp{transform-box:view-box;transform-origin:60px 106px;animation:psway 6s ease-in-out infinite alternate}.swayp.s2{animation-delay:-2.6s;transform-origin:60px 106px}@keyframes psway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.flake{position:absolute;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50% 50% 50% 4px;background:#f3c96e;box-shadow:0 0 7px rgba(243,201,110,.55);transition:opacity .5s}
+.fl{position:absolute;transform:translate(-50%,0);font-weight:800;font-size:16px;color:#ffdf8e;text-shadow:0 1px 3px rgba(4,16,20,.85);white-space:nowrap;pointer-events:none}
+body:not(.rm) .fl{animation:flrise 1.3s ease-out forwards}@keyframes flrise{0%{opacity:0;transform:translate(-50%,4px)}14%{opacity:1}100%{opacity:0;transform:translate(-50%,-52px)}}
+body.rm .fl{transition:opacity .9s;opacity:0}
+.controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.cta{min-height:56px;padding:0 26px;border-radius:16px;background:var(--amber);color:#2a1c05;font-size:17px;font-weight:800;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 20px -8px rgba(242,160,61,.6)}.cta:hover{background:#ffb84f}.cta:active{transform:translateY(1px)}.cta svg{width:20px;height:20px}
+.cta.alt{background:transparent;border:2px solid var(--line2);color:var(--foam);box-shadow:none}.cta.alt:hover{border-color:var(--amber);color:#ffd97a;background:transparent}
+.hint{color:var(--muted);font-size:13px}kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--card);font:12px/1.7 inherit}
+/* HUD */
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.hudcell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.hudcell small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}.hudcell b{font-size:21px;font-weight:800}
+.xpbar{height:9px;background:#123a46;border:1px solid var(--line2);border-radius:99px;overflow:hidden;margin-top:7px}.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#f6ae4a,#ffe08a);width:0;transition:width .35s}
+/* Секции */
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:60px 0 8px}h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.6px}.shead p{color:var(--muted);font-size:14px;text-align:right}.sintro{color:var(--muted);font-size:15px;margin-bottom:20px;max-width:640px}
+.grouptitle{display:flex;align-items:center;gap:12px;margin:32px 0 14px;font-size:19px;font-weight:800}.grouptitle:before{content:'';width:20px;height:4px;border-radius:4px;background:var(--amber)}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.card .art{background:radial-gradient(130px 90px at 50% 32%,#154453,var(--card) 72%);border-radius:12px;padding:10px;display:grid;place-items:center;min-height:118px}.card .art svg{width:100%;max-width:150px;height:auto}
+.card h4{font-size:16px}.card .desc{color:var(--muted);font-size:13px;flex:1}.card .ownln{font-size:12px;color:#7fd8a6}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--gold);font-size:14px}.price svg{width:15px;height:15px}
+.buy{min-height:44px;padding:0 16px;border-radius:12px;background:var(--amber);color:#2a1c05;font-weight:800;font-size:14px}.buy:hover:not(:disabled){background:#ffb84f}.buy:disabled{opacity:.45}
+.buy.owned{background:transparent;border:1px solid var(--line2);color:var(--muted);opacity:1}
+/* Мой аквариум */
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stat small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:4px}.stat b{font-size:19px;font-weight:800}.stat .sub{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.resetrow{margin-top:20px}.ghost{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);color:var(--muted);font-size:14px;font-weight:600}.ghost:hover{color:var(--ink);border-color:#3a7180}
+/* FAQ */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700;padding:4px 0}details p{color:var(--muted);font-size:14px;margin-top:10px}
+/* Футер */
+footer{margin-top:80px;border-top:1px solid var(--line);background:#081a20}.footgrid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding:42px 0 30px}.footgrid p{color:var(--muted);font-size:13px;max-width:340px;margin-top:12px}
+.footlinks{display:flex;flex-direction:column;gap:10px;font-size:14px}.footlinks a:hover{color:var(--ink)}.footlinks .h{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#5f8790;font-weight:700}
+.bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0;font-size:12px;color:#6f959c}
+/* Диалоги и тост */
+dialog{border:1px solid var(--line2);border-radius:18px;padding:28px;max-width:540px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(3,12,16,.72);backdrop-filter:blur(4px)}
+.close{position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:12px;font-size:26px;color:var(--muted)}.close:hover{color:var(--ink)}
+.dlgtitle{font-size:24px;margin:6px 40px 14px 0}dialog p{color:var(--muted);font-size:14px;margin-bottom:12px}.dlgbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.danger{min-height:44px;padding:0 18px;border-radius:12px;background:#8f2f22;color:#ffe9e4;font-weight:700}.danger:hover{background:#a63a2a}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,22px);z-index:60;background:#123640;border:1px solid var(--line2);color:var(--ink);padding:12px 20px;border-radius:12px;font-size:14px;box-shadow:0 12px 32px -10px rgba(0,0,0,.8);opacity:0;transition:.25s;pointer-events:none}.toast.visible{opacity:1;transform:translate(-50%,0)}
+/* Адаптив */
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:26px;padding-top:30px}.navlinks{display:none}.hud{grid-template-columns:repeat(2,1fr)}.statgrid{grid-template-columns:repeat(2,1fr)}.shead{flex-direction:column;align-items:flex-start;gap:4px}.shead p{text-align:left}}
+@media(max-width:520px){.wrap{padding:0 16px}.navin{gap:14px}.brand span{font-size:17px}#tank{aspect-ratio:5/4}.cta{width:100%;justify-content:center}.controls{gap:10px}.hint{width:100%}.statgrid{grid-template-columns:1fr 1fr}.footgrid{flex-direction:column;gap:26px}.away{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body>
+<a class="skip" href="#play">Перейти к игре</a>
+<header class="nav"><div class="wrap navin">
+<a class="brand" href="#top" aria-label="__BRAND_ATTR__ — на главную"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 24q10-14 27-12l8-9 3 12q7 3 7 9t-7 9l-3 12-8-9Q13 38 3 24Z" fill="currentColor"/><circle cx="28" cy="22" r="2.4" fill="#071419"/></svg><span>__BRAND_HTML__</span></a>
+<nav class="navlinks" aria-label="Разделы сайта"><a href="#play">Аквариум</a><a href="#shop">Магазинчик</a><a href="#stats">Прогресс</a><a href="#faq">Как играть</a></nav>
+<div class="coinline" aria-label="Монетки в копилке"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f0c24b"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="#c79422" stroke-width="2"/><path d="M12 8l1.1 3 3 1.1-3 1.1L12 16.2l-1.1-3-3-1.1 3-1.1Z" fill="#c79422"/></svg><b id="hCoins">0</b><span class="sr">монет</span></div>
+</div></header>
+<main id="top">
+<div class="wrap"><div class="away" id="away" hidden role="status"><span id="awayText"></span><button class="pick" id="awayBtn">Забрать в копилку</button></div></div>
+<section class="hero wrap" id="play" aria-labelledby="gametitle">
+<div>
+<p class="eyebrow">Спокойная игра без спешки</p>
+<h1 id="gametitle">Тихий<br>аквариум</h1>
+<p class="lead">Кормите рыбок щелчком по воде, собирайте монетки за каждую съеденную корминку и потихоньку обустраивайте подводный домик. Без регистрации и гонок — прогресс сохраняется прямо в браузере.</p>
+<ul class="steps"><li><i>1</i>Бросьте корм — кнопкой или щелчком по воде</li><li><i>2</i>Рыбки подплывут и принесут монетки за корминку</li><li><i>3</i>Обустройте дно в морском магазинчике</li></ul>
+<p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8Z" fill="currentColor"/><circle cx="19" cy="18" r="2" fill="currentColor" opacity=".6"/></svg>Загляните завтра: пока вас нет, рыбки всё равно потихоньку копят монетки — вернувшимся полагается маленький подарок.</p>
+<noscript><div class="nsbox"><h2>Для игры включите JavaScript</h2><p>«Тихий аквариум» — спокойная браузерная игра: вы бросаете корм, рыбки подплывают к нему и приносят монетки, а на них покупаются новые рыбки, украшения и автокормушка. Прогресс сохраняется в браузере между визитами.</p><div class="nsart"><svg viewBox="0 0 640 340" role="img" aria-label="Статичная сцена аквариума: вода, песчаное дно, водоросли и четыре разноцветные рыбки"><defs><linearGradient id="nsw" x2="0" y2="1"><stop stop-color="#1c6a7e"/><stop offset=".5" stop-color="#115062"/><stop offset="1" stop-color="#0a2e3a"/></linearGradient></defs><rect width="640" height="340" fill="url(#nsw)"/><path d="M40 0l26 0L10 340h-32Z" fill="#d7f5fa" opacity=".07"/><path d="M300 0h20l-36 340h-22Z" fill="#d7f5fa" opacity=".06"/><ellipse cx="470" cy="120" rx="26" ry="15" fill="#f08c3a"/><path d="M444 120l-14-10 4 10-4 10Z" fill="#d9772e"/><circle cx="482" cy="115" r="4" fill="#fff"/><circle cx="483.5" cy="115" r="2" fill="#232e33"/><ellipse cx="200" cy="190" rx="30" ry="12" fill="#3fae7a"/><path d="M170 190l-16-11 5 11-5 11Z" fill="#2c8f63"/><circle cx="218" cy="187" r="3.6" fill="#fff"/><circle cx="219.4" cy="187" r="1.8" fill="#123024"/><ellipse cx="360" cy="240" rx="27" ry="17" fill="#e05252"/><path d="M333 240l-15-11 4 11-4 11Z" fill="#b23a3a"/><circle cx="372" cy="235" r="4" fill="#fff"/><circle cx="373.5" cy="235" r="2" fill="#2a2020"/><ellipse cx="530" cy="200" rx="24" ry="14" fill="#d77bb0"/><path d="M506 200l-13-9 3 9-3 9Z" fill="#c25f9b"/><circle cx="540" cy="196" r="3.6" fill="#fff"/><circle cx="541.4" cy="196" r="1.8" fill="#3a1f30"/><circle cx="120" cy="90" r="5" fill="none" stroke="#fff" opacity=".5"/><circle cx="132" cy="58" r="3.4" fill="none" stroke="#fff" opacity=".4"/><circle cx="590" cy="70" r="4.4" fill="none" stroke="#fff" opacity=".45"/><path d="M0 300q120-34 250-10t390-6v56H0Z" fill="#c9a36a"/><path d="M0 316q150-22 320-4t320-4v32H0Z" fill="#a5804e"/><g><path d="M80 302Q70 250 84 216q6 22-4 86Z" fill="#2f8a5f"/><path d="M96 302Q104 250 92 224q-6 26 4 78Z" fill="#37a06c"/><path d="M560 302q10-40-2-64-6 20 2 64Z" fill="#2f8a5f"/><path d="M576 302q8-30-2-48-5 16 2 48Z" fill="#45b57c"/></g><ellipse cx="330" cy="312" rx="14" ry="5" fill="#8a6a3c" opacity=".6"/></svg></div><p>Без JavaScript сцена остаётся картинкой: рыбки не плавают, корм не бросить и монетки не собрать.</p></div></noscript>
+</div>
+<div class="tankwrap">
+<div id="tank" role="button" tabindex="0" aria-label="Аквариум. Нажмите Enter или щёлкните по воде, чтобы покормить рыбок">
+<div class="rays" aria-hidden="true"></div><div class="surf" aria-hidden="true"></div>
+<span class="bub b1" aria-hidden="true"></span><span class="bub b2" aria-hidden="true"></span><span class="bub b3" aria-hidden="true"></span><span class="bub b4" aria-hidden="true"></span><span class="bub b5" aria-hidden="true"></span><span class="bub b6" aria-hidden="true"></span><span class="bub b7" aria-hidden="true"></span><span class="bub b8" aria-hidden="true"></span><span class="bub b9" aria-hidden="true"></span>
+<svg class="sand" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62q170-36 340-8t330-14q170-16 330 6v114H0Z" fill="#c9a36a"/><path d="M0 96q200-26 420-2t580-8v74H0Z" fill="#a5804e"/><circle cx="150" cy="126" r="5" fill="#8a6a3c"/><circle cx="182" cy="138" r="3.4" fill="#8a6a3c"/><circle cx="512" cy="130" r="4.2" fill="#8a6a3c"/><circle cx="540" cy="140" r="3" fill="#8a6a3c"/><circle cx="866" cy="128" r="4.6" fill="#8a6a3c"/><circle cx="890" cy="139" r="3.2" fill="#8a6a3c"/><circle cx="60" cy="140" r="3.6" fill="#8a6a3c"/><circle cx="700" cy="142" r="3.4" fill="#8a6a3c"/></svg>
+<svg class="plants" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="swayp"><path d="M78 292Q64 220 84 158q8 30-6 134Z" fill="#2f8a5f"/><path d="M100 292Q112 218 96 172q-8 34 4 120Z" fill="#37a06c"/><path d="M120 292Q132 236 118 196q-7 26 2 96Z" fill="#45b57c"/><path d="M60 292q6-36-4-56-4 18 4 56Z" fill="#37a06c"/></g><ellipse cx="92" cy="292" rx="40" ry="9" fill="#8a6a3c" opacity=".55"/><g class="swayp s2"><path d="M906 292q-16-62 4-118 8 32-4 118Z" fill="#2f8a5f"/><path d="M928 292q12-66-4-108-8 34 4 108Z" fill="#37a06c"/><path d="M948 292q12-48-2-84-7 24 2 84Z" fill="#45b57c"/></g><ellipse cx="920" cy="292" rx="38" ry="8" fill="#8a6a3c" opacity=".55"/><g class="swayp"><path d="M340 292q-12-44 4-74 6 24-4 74Z" fill="#2f8a5f"/><path d="M358 292q10-38-2-60-5 20 2 60Z" fill="#37a06c"/><path d="M374 292q10-28 0-48-6 16 0 48Z" fill="#45b57c"/></g><ellipse cx="356" cy="292" rx="30" ry="7" fill="#8a6a3c" opacity=".5"/><ellipse cx="500" cy="288" rx="26" ry="7" fill="#8a6a3c" opacity=".5"/><ellipse cx="478" cy="282" rx="12" ry="5" fill="#937244"/><ellipse cx="514" cy="280" rx="9" ry="4" fill="#937244"/></svg>
+<div id="decorLayer"></div><div id="fishLayer"></div><div id="flakeLayer"></div><div id="fxLayer"></div>
+</div>
+<div class="controls">
+<button class="cta" id="feedBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.6" fill="currentColor"/><circle cx="14" cy="5.4" r="2" fill="currentColor"/><circle cx="17.4" cy="10.8" r="2.3" fill="currentColor"/><circle cx="10.6" cy="13.6" r="2" fill="currentColor"/><circle cx="6" cy="17" r="2.4" fill="currentColor"/><circle cx="14.6" cy="18.4" r="2.1" fill="currentColor"/></svg>Покормить рыбок</button>
+<a class="cta alt" href="#shop">В магазинчик <span aria-hidden="true">↓</span></a>
+<p class="hint">Или щёлкните по воде — корм упадёт прямо туда. Клавиша <kbd>Enter</kbd> на аквариуме тоже кормит.</p>
+</div>
+<div class="hud" aria-label="Состояние аквариума">
+<div class="hudcell"><small>Уровень</small><b id="hudLvl">1</b><div class="xpbar" role="img" aria-label="Опыт до следующего уровня"><i id="hudXpBar"></i></div><span class="sub" id="hudXpText" style="font-size:12px;color:var(--muted)"></span></div>
+<div class="hudcell"><small>Рыбок</small><b id="hudFish">1</b><span class="sub" id="hudFishSub" style="font-size:12px;color:var(--muted)"></span></div>
+<div class="hudcell"><small>Покормлено</small><b id="hudFed">0</b><span class="sub" style="font-size:12px;color:var(--muted)">раз бросили корм</span></div>
+<div class="hudcell"><small>Находки</small><b id="hudRate">0</b><span class="sub" style="font-size:12px;color:var(--muted)">монет в минуту</span></div>
+</div>
+</div>
+</section>
+<section class="wrap" id="shop" aria-labelledby="shoptitle">
+<div class="shead"><h2 id="shoptitle">Морской магазинчик</h2><p aria-live="polite">В копилке: <b id="shopCoins" style="color:var(--gold)">0</b> монет</p></div>
+<p class="sintro">Монетки копятся сами собой: рыбки находят их на дне, а каждая съеденная корминка приносит чуть больше. Тратьте не спеша — аквариум никуда не торопится.</p>
+<h3 class="grouptitle">Рыбки</h3><div class="shopgrid" id="fishShop"></div>
+<h3 class="grouptitle">Украшения</h3><div class="shopgrid" id="decorShop"></div>
+<h3 class="grouptitle">Хозяйственные улучшения</h3><div class="shopgrid" id="upShop"></div>
+</section>
+<section class="wrap" id="stats" aria-labelledby="stattitle">
+<div class="shead"><h2 id="stattitle">Мой аквариум</h2><p>Всё самое важное в одном месте</p></div>
+<div class="statgrid">
+<div class="stat"><small>Уровень</small><b id="stLvl">1</b><div class="xpbar" style="margin-top:8px" role="img" aria-label="Опыт до следующего уровня"><i id="stXpBar"></i></div><span class="sub" id="stXpText"></span></div>
+<div class="stat"><small>Рыбок в аквариуме</small><b id="stFish">1</b><span class="sub">места хватит на 12</span></div>
+<div class="stat"><small>Покормлено</small><b id="stFed">0</b><span class="sub">раз бросали корм</span></div>
+<div class="stat"><small>Всего заработано</small><b id="stEarned">0</b><span class="sub">монет за всё время</span></div>
+<div class="stat"><small>Бонус украшений</small><b id="stBonus">+0%</b><span class="sub">к каждой монетке</span></div>
+<div class="stat"><small>Автокормушка</small><b id="stAuto">нет</b><span class="sub" id="stAutoSub">корм подсыпается вручную</span></div>
+<div class="stat"><small>Находки</small><b id="stRate">0</b><span class="sub">монет в минуту</span></div>
+<div class="stat"><small>Аквариум живёт с</small><b id="stBorn">—</b><span class="sub">рыбки помнят этот день</span></div>
+</div>
+<div class="resetrow"><button class="ghost" id="resetBtn">Начать аквариум заново</button></div>
+</section>
+<section class="wrap" id="faq" aria-labelledby="faqtitle">
+<div class="shead"><h2 id="faqtitle">Как играть</h2><p>Коротко и по делу</p></div>
+<details><summary>Как вообще играть?</summary><p>Нажмите «Покормить рыбок» или щёлкните по воде — в аквариум упадёт корм. Рыбки сами подплывут к нему, а за каждую съеденную корминку принесут монетки. Монетки тратьте в магазинчике: новые виды рыбок, украшения и автокормушка. Спешить некуда: аквариум спокойно ждёт вас столько, сколько нужно.</p></details>
+<details><summary>Откуда берутся монетки?</summary><p>Три пути: каждая съеденная корминка приносит монетки (чем редче рыбка — тем больше), рыбки иногда находят монетки на дне, пока вкладка открыта, а после долгого перерыва вы получите подарок «пока вас не было». Уровень и украшения увеличивают доход.</p></details>
+<details><summary>Сохраняется ли прогресс?</summary><p>Да. Прогресс хранится прямо в вашем браузере, регистрация и пароли не нужны. Если очистить данные сайта в браузере, аквариум начнётся заново — с маленькой стайки и пустого дна.</p></details>
+<details><summary>Зачем нужна автокормушка?</summary><p>Она сама подсыпает корм, пока вкладка открыта, — рыбки едят и приносят монетки без вашего участия. Каждый уровень автокормушки сыплет корм чаще и делает «подарок за отсутствие» щедрее. Всего три уровня.</p></details>
+<details><summary>Почему рыбки такие разные?</summary><p>В аквариуме живёт шесть вымышленных видов: непоседа Пузырик, яркая Клюквка, парящий Лимончик, быстрая Смарагдка, нарядная Глициния и задумчивая Ночница с маленьким фонариком. Каждый вид приносит разное количество монет и плавает по-своему.</p></details>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="footgrid">
+<div><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 24q10-14 27-12l8-9 3 12q7 3 7 9t-7 9l-3 12-8-9Q13 38 3 24Z" fill="currentColor"/><circle cx="28" cy="22" r="2.4" fill="#081a20"/></svg><span>__BRAND_HTML__</span></a><p>Тихая игра про маленький подводный мир. Покормите рыбок, соберите монетки и загляните сюда завтра — они будут ждать.</p></div>
+<div class="footlinks"><span class="h">Игра</span><a href="#play">Аквариум</a><a href="#shop">Магазинчик</a><a href="#stats">Мой аквариум</a><a href="#faq">Как играть</a></div>
+<div class="footlinks"><span class="h">Связь</span><a id="contact" href="mailto:__CONTACT_ATTR__" __CONTACT_HIDDEN__>Написать нам</a><button class="ghost" id="privacyBtn" style="border:0;padding:0;min-height:auto;font-size:14px;font-weight:400">Данные и конфиденциальность</button></div>
+</div>
+<div class="bottom"><span>© <span id="year"></span> __BRAND_HTML__</span><span>__DOMAIN_HTML__ · Тихие воды, тёплые рыбки.</span></div>
+</div></footer>
+<dialog id="privacyDlg"><button class="close" data-close aria-label="Закрыть">×</button><h2 class="dlgtitle">Данные и конфиденциальность</h2><p>Прогресс игры — монетки, уровень, рыбки и украшения — сохраняется только в вашем браузере. Аккаунт не нужен, игровой прогресс никуда не отправляется.</p><p>Для работы и защиты сайта веб-сервер и сервис защиты могут обрабатывать технические данные запросов, включая IP-адрес. Если вы пишете нам на почту, передаются только данные вашего письма.</p><p>Очистка данных браузера возвращает аквариум к самому началу.</p></dialog>
+<dialog id="resetDlg"><button class="close" data-close aria-label="Закрыть">×</button><h2 class="dlgtitle">Выпустить всех рыбок?</h2><p>Аквариум опустеет, монетки, уровень и украшения сбросятся. Это действие нельзя отменить.</p><div class="dlgbtns"><button class="ghost" data-close>Оставить как есть</button><button class="danger" id="resetYes">Начать заново</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+/* ==== Маленькие помощники ==== */
+const $=s=>document.querySelector(s),R=Math.random,ruFmt=new Intl.NumberFormat('ru-RU');
+const fmt=n=>ruFmt.format(Math.round(n));
+const MONE=['монета','монеты','монет'],RYB=['рыбка','рыбки','рыбок'];
+const plu=(n,a)=>{n=Math.abs(Math.round(n))%100;const d=n%10;if(n>10&&n<20)return a[2];if(d>1&&d<5)return a[1];if(d===1)return a[0];return a[2]};
+const RMq=matchMedia('(prefers-reduced-motion: reduce)');let RM=RMq.matches;
+const setRM=()=>{RM=RMq.matches;document.body.classList.toggle('rm',RM)};setRM();RMq.addEventListener('change',setRM);
+/* ==== Каталог: рыбки, украшения, автокормушка ==== */
+const SPECIES=[
+{id:'puzirik',name:'Пузырик',price:80,coin:2,v:.05,s:.95,desc:'Жёлто-оранжевый непоседа. С него начинается любой аквариум.'},
+{id:'klyukva',name:'Клюквка',price:150,coin:5,v:.056,s:1,desc:'Яркая, круглая, немного важная. Любит самое вкусное место у корма.'},
+{id:'limon',name:'Лимончик',price:400,coin:12,v:.05,s:1.05,desc:'Парящий солнечный ромб. Медленно скользит и красиво машет плавниками.'},
+{id:'smaragd',name:'Смарагдка',price:1200,coin:30,v:.075,s:1.05,desc:'Стройная и быстрая: первой подплывает к корму и тут же уносится дальше.'},
+{id:'glicinia',name:'Глициния',price:3500,coin:70,v:.045,s:1.1,desc:'Нарядная рыбка с вуалью: не спешит, зато приносит солидные монетки.'},
+{id:'nochnitsa',name:'Ночница',price:9000,coin:160,v:.04,s:1.15,desc:'Глубоководная дама с фонариком. Самые щедрые находки в темноте.'}];
+const DECOR=[
+{id:'kusta',name:'Заросли ламинарии',price:200,bonus:.05,x:.2,desc:'Пушистые зелёные кусты, в которых приятно прятаться.'},
+{id:'rakushka',name:'Ракушка-жемчужница',price:600,bonus:.1,x:.36,desc:'Раскрывается раз в год. Жемчужинка прилагается.'},
+{id:'zamok',name:'Замок на дне',price:1500,bonus:.15,x:.63,desc:'Старинный замок с тёплыми окнами. Рыбки плавают в ворота.'},
+{id:'fonar',name:'Морской фонарь',price:3500,bonus:.2,x:.84,desc:'Мягкий свет для вечерних прогулок вдоль стекла.'},
+{id:'sunduk',name:'Сундук с припасами',price:8000,bonus:.3,x:.5,desc:'Кто-то оставил его на дне. Внутри что-то вкусно звенит.'}];
+const AUTO=[null,{price:500,every:9000,label:'раз в 9 секунд',sub:'3 корминки раз в 9 секунд'},{price:1400,every:4500,label:'раз в 4,5 секунды',sub:'3 корминки раз в 4,5 секунды'},{price:3200,every:2200,label:'раз в 2 секунды',sub:'3 корминки раз в 2 секунды'}];
+/* ==== SVG-арт: рыбки (смотрят вправо) ==== */
+function fishArt(id){let b='';
+if(id==='puzirik')b='<g class="t"><path d="M20 28 5 15l5 13-5 13Z" fill="#d9772e"/></g><path d="M38 9q10-9 17-3l-6 9Z" fill="#d9772e"/><ellipse cx="52" cy="28" rx="30" ry="18" fill="#f08c3a"/><path d="M27 33q25 15 50 1-6 11-25 11T27 33Z" fill="#f8c690" opacity=".85"/><ellipse class="pf" cx="56" cy="31" rx="7" ry="4" fill="#f4a45c"/><circle cx="68" cy="22" r="4.5" fill="#fff"/><circle cx="69.5" cy="22" r="2.3" fill="#232e33"/><circle cx="70.6" cy="20.9" r=".9" fill="#fff"/><path d="M80 29q4 1 5 3" stroke="#b45f22" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="71" cy="32" r="3" fill="#e8654a" opacity=".28"/>';
+else if(id==='klyukva')b='<g class="t"><path d="M20 28 4 13l6 15-6 15Z" fill="#b23a3a"/></g><path d="M36 8q12-11 20-2l-7 10Z" fill="#b23a3a"/><path d="M20 28q10-19 33-17 23 2 23 17 0 15-23 17-23 2-33-17Z" fill="#e05252"/><path d="M28 33q22 13 44 1-5 10-22 10T28 33Z" fill="#f2988d" opacity=".85"/><path d="M44 13q-4 15 0 30M56 12q-3 16 0 31" stroke="#f6b3a8" stroke-width="3" fill="none" opacity=".6"/><ellipse class="pf" cx="55" cy="30" rx="7" ry="4" fill="#ef8073"/><circle cx="66" cy="21" r="4.5" fill="#fff"/><circle cx="67.5" cy="21" r="2.3" fill="#2a2020"/><circle cx="68.6" cy="19.9" r=".9" fill="#fff"/><circle cx="69" cy="31" r="3" fill="#e05252" opacity=".3"/>';
+else if(id==='limon')b='<g class="t"><path d="M22 28 4 10l8 18-8 18Z" fill="#d8a92e"/></g><path d="M44 8 34 1l18 5Z" fill="#d8a92e"/><path d="M44 48l-9 7 18-5Z" fill="#d8a92e"/><path d="M22 28Q40 4 60 7q22 4 22 21t-22 21Q40 52 22 28Z" fill="#eec83e"/><path d="M46 9q-5 19 0 38M58 10q-4 18 0 37" stroke="#d8a92e" stroke-width="3.5" fill="none" opacity=".7"/><ellipse class="pf" cx="54" cy="30" rx="6" ry="4" fill="#f4dc7a"/><circle cx="68" cy="23" r="4.5" fill="#fff"/><circle cx="69.5" cy="23" r="2.3" fill="#2c2712"/><circle cx="70.6" cy="21.9" r=".9" fill="#fff"/><path d="M79 30q4 1 5 3" stroke="#b98d1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+else if(id==='smaragd')b='<g class="t"><path d="M20 28 3 14l7 14-7 14Z" fill="#2c8f63"/></g><path d="M40 15q12-8 19-2l-6 8Z" fill="#2c8f63"/><ellipse cx="52" cy="28" rx="33" ry="13" fill="#3fae7a"/><path d="M25 22q28-6 57 0-28 7-57 0Z" fill="#2c8f63" opacity=".8"/><path d="M30 34q22 8 42 0-9 7-21 7t-21-7Z" fill="#7ccf9f" opacity=".7"/><ellipse class="pf" cx="56" cy="29" rx="6" ry="3.5" fill="#6cc493"/><circle cx="70" cy="24" r="4" fill="#fff"/><circle cx="71.4" cy="24" r="2.1" fill="#123024"/><circle cx="72.4" cy="23" r=".8" fill="#fff"/><path d="M83 27q3 0 4 2" stroke="#1f7a52" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+else if(id==='glicinia')b='<g class="t"><path d="M22 28Q2 8 7 28 2 48 22 28Z" fill="#c25f9b" opacity=".9"/></g><path d="M38 10q4-10 14-6l-7 9Z" fill="#c25f9b"/><path d="M50 42q1 8 8 11" stroke="#c25f9b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 28q8-17 30-16 22 1 22 16 0 15-22 16-22 1-30-16Z" fill="#d77bb0"/><path d="M30 33q20 12 40 1-5 9-20 9t-20-10Z" fill="#efb3d6" opacity=".85"/><circle cx="45" cy="20" r="1.6" fill="#f7dceb" opacity=".85"/><circle cx="52" cy="16" r="1.3" fill="#f7dceb" opacity=".85"/><ellipse class="pf" cx="56" cy="30" rx="7" ry="4" fill="#e59cc6"/><circle cx="67" cy="21" r="4.5" fill="#fff"/><circle cx="68.5" cy="21" r="2.3" fill="#3a1f30"/><circle cx="69.6" cy="19.9" r=".9" fill="#fff"/><path d="M79 29q4 1 5 3" stroke="#a94b85" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+else b='<path d="M60 12q6-10 14-8" stroke="#33507a" stroke-width="2.5" fill="none"/><circle class="glow" cx="75" cy="4" r="3.4" fill="#ffe9a3"/><g class="t"><path d="M20 28 4 14l6 14-6 14Z" fill="#33507a"/></g><path d="M38 10q11-9 18-3l-6 9Z" fill="#33507a"/><ellipse cx="52" cy="29" rx="29" ry="18" fill="#46648f"/><path d="M28 34q24 14 48 1-6 11-24 11T28 34Z" fill="#5d7fae" opacity=".9"/><path d="M42 16q-3 13 0 26M54 14q-2 14 0 27" stroke="#9fd8e8" stroke-width="2.5" opacity=".5" fill="none"/><ellipse class="pf" cx="56" cy="31" rx="7" ry="4" fill="#3a5a85"/><circle cx="66" cy="23" r="5" fill="#dff2f8"/><circle cx="67.6" cy="23" r="2.6" fill="#101a2b"/><circle cx="68.8" cy="21.7" r="1" fill="#fff"/><path d="M78 31q4 1 5 3" stroke="#2c4066" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+return '<svg viewBox="0 0 96 56" aria-hidden="true">'+b+'</svg>'}
+/* ==== SVG-арт: украшения ==== */
+function decorArt(id){let b='';
+if(id==='kusta')b='<g class="swayp"><path d="M38 106Q28 66 42 32q6 22-4 74Z" fill="#2f8a5f"/><path d="M52 106Q58 58 46 26q-5 26 6 80Z" fill="#37a06c"/><path d="M66 106Q78 64 66 36q-8 22 0 70Z" fill="#2f8a5f"/><path d="M80 106Q86 72 76 50q-5 18 4 56Z" fill="#45b57c"/></g><ellipse cx="60" cy="106" rx="27" ry="6" fill="#8a6a3c" opacity=".55"/>';
+else if(id==='rakushka')b='<path d="M22 96q4-40 38-40t38 40Z" fill="#e8b7a0"/><path d="M60 56v40M40 66q4 14 6 30M80 66q-4 14-6 30" stroke="#cf9179" stroke-width="3" fill="none"/><circle cx="60" cy="84" r="9" fill="#f6efe6"/><circle cx="57.5" cy="81.5" r="2.6" fill="#fff"/><ellipse cx="60" cy="97" rx="35" ry="6" fill="#8a6a3c" opacity=".5"/>';
+else if(id==='zamok')b='<rect x="26" y="40" width="14" height="66" fill="#8b99ae"/><rect x="80" y="40" width="14" height="66" fill="#8b99ae"/><path d="M26 40h14l-7-13ZM80 40h14l-7-13Z" fill="#6a7890"/><path d="M34 56h52l-5-13H39Z" fill="#6a7890"/><rect x="34" y="56" width="52" height="50" fill="#7d8ba0"/><path d="M52 106V80a8 9 0 0 1 16 0v26Z" fill="#2f425c"/><rect x="41" y="63" width="9" height="9" rx="2" fill="#ffd97a"/><rect x="70" y="63" width="9" height="9" rx="2" fill="#ffd97a"/><rect x="55" y="24" width="10" height="12" rx="2" fill="#8b99ae"/><ellipse cx="60" cy="106" rx="44" ry="6" fill="#8a6a3c" opacity=".5"/>';
+else if(id==='fonar')b='<ellipse cx="58" cy="104" rx="27" ry="7" fill="#8a6a3c" opacity=".55"/><path d="M58 104V36" stroke="#5d6b7d" stroke-width="6"/><path d="M58 16l10 12H48Z" fill="#5d6b7d"/><rect x="48" y="30" width="20" height="4" rx="2" fill="#5d6b7d"/><rect x="49" y="38" width="18" height="22" rx="4" fill="#31435c"/><rect x="53" y="42" width="10" height="14" rx="2" fill="#ffd97a" class="glow"/><circle cx="58" cy="14" r="3" fill="#5d6b7d"/>';
+else b='<circle cx="52" cy="52" r="5" fill="#f0c24b"/><circle cx="64" cy="49" r="6" fill="#ffd97a"/><circle cx="74" cy="53" r="4.5" fill="#f0c24b"/><path d="M28 62q0-8 32-8t32 8v42H28Z" fill="#8a5a2e"/><rect x="28" y="62" width="64" height="42" fill="#9c6a3a"/><path d="M28 60q0-14 32-14t32 14v6H28Z" fill="#8a5a2e"/><path d="M40 62v42M80 62v42" stroke="#6b431f" stroke-width="5"/><rect x="54" y="64" width="12" height="15" rx="2" fill="#f0c24b"/><rect x="56" y="69" width="8" height="4" rx="1" fill="#6b431f"/><ellipse cx="60" cy="105" rx="37" ry="6" fill="#8a6a3c" opacity=".5"/>';
+return '<svg viewBox="0 0 120 110" aria-hidden="true">'+b+'</svg>'}
+const coinSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f0c24b"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="#c79422" stroke-width="2"/><path d="M12 8l1.1 3 3 1.1-3 1.1L12 16.2l-1.1-3-3-1.1 3-1.1Z" fill="#c79422"/></svg>';
+/* ==== Состояние: всё хранится локально, никаких сетей ==== */
+const KEY='aqa-idle-v1',MAXFISH=12;
+function loadState(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')return s}catch(e){}return null}
+const raw=loadState();
+let S={coins:25,xp:0,lvl:1,fed:0,earned:0,fish:['puzirik','puzirik','klyukva'],decor:[],auto:0,last:Date.now(),born:Date.now()};
+if(raw){S.coins=Math.max(0,Math.round(+raw.coins)||0);S.xp=Math.max(0,Math.round(+raw.xp)||0);S.lvl=Math.max(1,Math.round(+raw.lvl)||1);S.fed=Math.max(0,Math.round(+raw.fed)||0);S.earned=Math.max(0,Math.round(+raw.earned)||0);S.auto=Math.min(3,Math.max(0,Math.round(+raw.auto)||0));S.last=+raw.last||Date.now();S.born=+raw.born||Date.now();
+S.fish=Array.isArray(raw.fish)?raw.fish.filter(id=>SPECIES.some(s=>s.id===id)).slice(0,MAXFISH):S.fish;
+S.decor=Array.isArray(raw.decor)?raw.decor.filter(id=>DECOR.some(d=>d.id===id)):[];
+if(!S.fish.length)S.fish=['puzirik','puzirik','klyukva']}
+let saveT=0;function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,500)}
+/* ==== Экономика ==== */
+const spById=id=>SPECIES.find(s=>s.id===id),dcById=id=>DECOR.find(d=>d.id===id);
+const lvlMult=()=>1+.05*(S.lvl-1);
+const decMult=()=>1+S.decor.reduce((a,id)=>a+dcById(id).bonus,0);
+const coinSum=()=>S.fish.reduce((a,id)=>a+spById(id).coin,0);
+const xpNeed=()=>Math.round(30*Math.pow(S.lvl,1.5));
+const rate=()=>{const n=S.fish.length;if(!n)return 0;const avg=coinSum()/n,m=lvlMult()*decMult();let r=coinSum()*.96*m;if(S.auto)r+=avg*3*(60000/AUTO[S.auto].every)*.65*m;return r};
+/* ==== Сцена ==== */
+const tank=$('#tank'),fishL=$('#fishLayer'),flakeL=$('#flakeLayer'),fxL=$('#fxLayer'),decorL=$('#decorLayer');
+let W=1,H=1,sc=1;
+function measure(){const r=tank.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);sc=Math.max(.6,Math.min(1.12,W/880));for(const f of FISH)sizeFish(f)}
+function sizeFish(f){const w=Math.round(88*f.sp.s*sc);f.el.style.width=w+'px';place(f)}
+if(window.ResizeObserver)new ResizeObserver(measure).observe(tank);window.addEventListener('resize',measure);
+const FISH=[],FLAKES=[];
+function place(f){const w=parseFloat(f.el.style.width)||84,h=w*56/96;f.el.style.transform='translate3d('+(f.x*W-w/2).toFixed(1)+'px,'+(f.y*H-h/2).toFixed(1)+'px,0)';f.el.style.setProperty('--d',f.dir)}
+function newTarget(f){f.tx=.06+R()*.88;f.ty=.14+R()*.66;f.wt=3+R()*5}
+function spawnFish(id){const sp=spById(id);const el=document.createElement('div');el.className='fish';el.innerHTML=fishArt(id);fishL.appendChild(el);const f={sp,el,x:.12+R()*.76,y:.18+R()*.5,tx:0,ty:0,dir:R()<.5?-1:1,wt:0};newTarget(f);FISH.push(f);sizeFish(f)}
+function addDecor(id){const d=dcById(id);const el=document.createElement('div');el.className='decor';el.style.left=d.x*100+'%';el.innerHTML=decorArt(id);decorL.appendChild(el)}
+/* ==== Корм ==== */
+function dropFlake(x){if(FLAKES.length>=26)return;const el=document.createElement('span');el.className='flake';flakeL.appendChild(el);const fl={x:x==null?.08+R()*.84:Math.min(.93,Math.max(.07,x+(R()-.5)*.1)),y:RM?.26+R()*.3:.07+R()*.07,vy:RM?0:.05+R()*.045,ph:R()*6.28,el,set:false,life:RM?1.15:0};el.style.left=fl.x*100+'%';el.style.top=fl.y*100+'%';FLAKES.push(fl)}
+function rmFlake(fl){if(fl.el)fl.el.remove();const i=FLAKES.indexOf(fl);if(i>-1)FLAKES.splice(i,1)}
+function feed(n,cx){for(let i=0;i<n;i++)dropFlake(cx);S.fed++;renderStats();if(FLAKES.length>=24)toast('Корма уже довольно много — рыбки не успевают');saveSoon()}
+function nearestFish(fl){let best=null,bd=1e9;for(const f of FISH){const d=Math.hypot(f.x-fl.x,f.y-fl.y);if(d<bd){bd=d;best=f}}return best}
+function eatFlake(fl,f){rmFlake(fl);award(f.sp.coin*lvlMult()*decMult(),fl.x,Math.max(.05,fl.y-.04));gainXp(1)}
+/* ==== Монетки, опыт, всплывашки ==== */
+function award(n,x,y){n=Math.max(1,Math.round(n));S.coins+=n;S.earned+=n;float('+'+fmt(n),x,y);renderCoins()}
+function float(t,x,y){const el=document.createElement('span');el.className='fl';el.textContent=t;el.style.left=x*100+'%';el.style.top=y*100+'%';fxL.appendChild(el);setTimeout(()=>el.remove(),RM?950:1400)}
+function gainXp(n){S.xp+=n;let need=xpNeed();while(S.xp>=need){S.xp-=need;S.lvl++;toast('Уровень '+S.lvl+'! Рыбки приносят на 5% больше монет');need=xpNeed()}renderStats()}
+let tt=0;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('visible');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('visible'),2400)}
+/* ==== Главный цикл ==== */
+let running=false,lastT=0;
+function loop(t){if(!running)return;const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;step(dt);requestAnimationFrame(loop)}
+function step(dt){const now=performance.now()/1000;
+for(let i=FLAKES.length-1;i>=0;i--){const fl=FLAKES[i];
+if(RM){fl.life-=dt;if(fl.life<.35)fl.el.style.opacity=.4;if(fl.life<=0){const f=nearestFish(fl);if(f)eatFlake(fl,f);else rmFlake(fl)}continue}
+if(!fl.set){fl.y+=fl.vy*dt;if(fl.y>=.84){fl.y=.84;fl.set=true}
+fl.el.style.left=(fl.x+Math.sin(now*2.2+fl.ph)*.013)*100+'%';fl.el.style.top=fl.y*100+'%'}
+else{fl.life+=dt;if(fl.life>2){fl.el.style.opacity=0;setTimeout(((el)=>()=>el.remove())(fl.el),400);FLAKES.splice(i,1)}}}
+if(RM)return;
+const hunting=FLAKES.length>0;
+for(const f of FISH){
+if(hunting){let best=null,bd=1e9;for(const fl of FLAKES){const d=Math.hypot(fl.x-f.x,fl.y-f.y);if(d<bd){bd=d;best=fl}}
+if(best&&bd<.42){f.tx=best.x;f.ty=best.y;f.chase=true}else f.chase=false}
+if(!f.chase){f.wt-=dt;if(f.wt<=0||Math.hypot(f.tx-f.x,f.ty-f.y)<.03)newTarget(f)}
+const sp=f.sp.v*(f.chase?1.9:1),dx=f.tx-f.x,dy=f.ty-f.y,d=Math.hypot(dx,dy);
+if(d>.004){const st=Math.min(d,sp*dt);f.x+=dx/d*st;f.y+=dy/d*st;if(Math.abs(dx)>.015)f.dir=dx>0?1:-1}
+for(let i=FLAKES.length-1;i>=0;i--){const fl=FLAKES[i];if(Math.hypot(fl.x-f.x,fl.y-f.y)<.05){eatFlake(fl,f);break}}
+place(f)}}
+function startLoop(){if(running)return;running=true;lastT=performance.now();requestAnimationFrame(loop)}
+function stopLoop(){running=false}
+/* ==== Находки на дне и автокормушка ==== */
+setInterval(()=>{if(document.hidden||!FISH.length)return;let any=false;for(const f of FISH)if(R()<.4){award(f.sp.coin*lvlMult()*decMult(),Math.min(.9,f.x+.06),Math.max(.08,f.y-.05));any=true}if(any)saveSoon()},25000);
+let autoAcc=0;setInterval(()=>{if(document.hidden||!S.auto)return;autoAcc+=.5;const e=AUTO[S.auto].every/1000;if(autoAcc>=e){autoAcc=0;feed(3)}},500);
+/* ==== Подарок «пока вас не было» ==== */
+function awayBonus(from){const min=Math.min(480,Math.max(0,(Date.now()-from)/60000-1));if(min<1)return 0;return Math.floor(coinSum()*.25*(1+S.auto*.25)*min)}
+function showAway(n){const a=$('#away');$('#awayText').innerHTML='Пока вас не было, рыбки скучали и нашли припасы: <b>+'+fmt(n)+'</b> '+plu(n,MONE)+'.';a.hidden=false;$('#awayBtn').onclick=()=>{S.coins+=n;S.earned+=n;a.hidden=true;renderCoins();renderStats();save();toast('Припасы в копилке: +'+fmt(n)+' '+plu(n,MONE))}}
+const firstBonus=awayBonus(S.last);if(firstBonus>=1)showAway(firstBonus);
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();stopLoop();save()}else{measure();startLoop();if(hiddenAt){const b=awayBonus(hiddenAt);if(b>=1){S.coins+=b;S.earned+=b;toast('С возвращением! Рыбки нашли +'+fmt(b)+' '+plu(b,MONE));renderCoins();renderStats()}hiddenAt=0;saveSoon()}}});
+window.addEventListener('pagehide',save);
+setInterval(save,10000);
+/* ==== Рендер интерфейса ==== */
+function renderCoins(){$('#hCoins').textContent=fmt(S.coins);$('#shopCoins').textContent=fmt(S.coins);document.querySelectorAll('.buy[data-price]').forEach(b=>{if(!b.classList.contains('owned'))b.disabled=S.coins<+b.dataset.price||b.dataset.full==='1'})}
+function renderStats(){const need=xpNeed(),pc=Math.min(100,Math.round(S.xp/need*100));
+$('#hudLvl').textContent=S.lvl;$('#hudXpBar').style.width=pc+'%';$('#hudXpText').textContent='опыт: '+fmt(S.xp)+' из '+fmt(need);
+$('#hudFish').textContent=S.fish.length;$('#hudFishSub').textContent='из 12 мест';
+$('#hudFed').textContent=fmt(S.fed);$('#hudRate').textContent='≈ '+fmt(rate());
+$('#stLvl').textContent=S.lvl;$('#stXpBar').style.width=pc+'%';$('#stXpText').textContent='опыт: '+fmt(S.xp)+' из '+fmt(need);
+$('#stFish').textContent=S.fish.length;$('#stFed').textContent=fmt(S.fed);$('#stEarned').textContent=fmt(S.earned);
+$('#stBonus').textContent='+'+Math.round((decMult()-1)*100)+'%';
+$('#stAuto').textContent=S.auto?'ур. '+S.auto:'нет';$('#stAutoSub').textContent=S.auto?AUTO[S.auto].sub:'корм подсыпается вручную';
+$('#stRate').textContent='≈ '+fmt(rate());
+try{$('#stBorn').textContent=new Date(S.born).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}catch(e){}}
+const ownedOf=id=>S.fish.filter(x=>x===id).length;
+const fishPrice=sp=>Math.round(sp.price*Math.pow(1.6,ownedOf(sp.id))/10)*10;
+function renderShop(){
+$('#fishShop').innerHTML=SPECIES.map(sp=>{const own=ownedOf(sp.id),p=fishPrice(sp),full=S.fish.length>=MAXFISH;
+return '<article class="card"><div class="art">'+fishArt(sp.id)+'</div><h4>'+sp.name+'</h4><p class="desc">'+sp.desc+' Приносит '+fmt(sp.coin)+' '+plu(sp.coin,MONE)+' за корминку.</p><p class="ownln">'+(own?'В аквариуме: '+own+' '+plu(own,RYB):'Ещё не плавает у вас')+'</p><div class="cardfoot"><span class="price">'+coinSvg+fmt(p)+'</span><button class="buy" data-buyf="'+sp.id+'" data-price="'+p+'"'+((S.coins<p||full)?' disabled':'')+(full?' data-full="1"':'')+'>'+(full?'Тесновато':'В аквариум')+'</button></div></article>'}).join('');
+$('#decorShop').innerHTML=DECOR.map(d=>{const own=S.decor.includes(d.id);
+return '<article class="card"><div class="art">'+decorArt(d.id)+'</div><h4>'+d.name+'</h4><p class="desc">'+d.desc+' Бонус: +'+Math.round(d.bonus*100)+'% к монеткам.</p><p class="ownln">'+(own?'Стоит на дне':'Свободное место на дне')+'</p><div class="cardfoot"><span class="price">'+coinSvg+fmt(d.price)+'</span><button class="buy'+(own?' owned':'')+'" data-buyd="'+d.id+'" data-price="'+d.price+'"'+(own||S.coins<d.price?' disabled':'')+'>'+(own?'Куплено':'Поставить')+'</button></div></article>'}).join('');
+const nx=S.auto+1;let up;
+if(nx<=3){const a=AUTO[nx];up='<article class="card"><div class="art"><svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="102" rx="34" ry="6" fill="#8a6a3c" opacity=".55"/><path d="M52 102V40" stroke="#5d6b7d" stroke-width="6"/><rect x="44" y="26" width="32" height="16" rx="4" fill="#31435c"/><rect x="49" y="29" width="22" height="10" rx="2" fill="#ffd97a" class="glow"/><path d="M42 26h36l-6-9H48Z" fill="#5d6b7d"/><g fill="#f3c96e"><circle cx="38" cy="66" r="3.4"/><circle cx="56" cy="76" r="3"/><circle cx="74" cy="64" r="3.4"/><circle cx="46" cy="86" r="2.6"/><circle cx="70" cy="84" r="2.6"/></g><path d="M38 66q9 5 18 10M74 64q-9 6-18 12" stroke="#f3c96e" stroke-width="2" fill="none" opacity=".6"/></svg></div><h4>Автокормушка · уровень '+nx+' из 3</h4><p class="desc">Сама подсыпает корм, пока вкладка открыта ('+a.label+'), и делает подарок «пока вас не было» щедрее.'+(S.auto?' Сейчас: '+AUTO[S.auto].sub+'.':'')+'</p><div class="cardfoot"><span class="price">'+coinSvg+fmt(a.price)+'</span><button class="buy" data-buya="1" data-price="'+a.price+'"'+(S.coins<a.price?' disabled':'')+'>Улучшить</button></div></article>'}
+else up='<article class="card"><div class="art"><svg viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="60" cy="102" rx="34" ry="6" fill="#8a6a3c" opacity=".55"/><path d="M52 102V40" stroke="#5d6b7d" stroke-width="6"/><rect x="44" y="26" width="32" height="16" rx="4" fill="#31435c"/><rect x="49" y="29" width="22" height="10" rx="2" fill="#ffd97a"/><path d="M42 26h36l-6-9H48Z" fill="#5d6b7d"/><g fill="#f3c96e"><circle cx="36" cy="64" r="3.2"/><circle cx="52" cy="74" r="2.8"/><circle cx="70" cy="62" r="3.2"/><circle cx="44" cy="86" r="2.5"/><circle cx="68" cy="84" r="2.5"/><circle cx="84" cy="74" r="2.8"/></g></svg></div><h4>Автокормушка · максимум</h4><p class="desc">Корм сыплется сам раз в 2 секунды, а подарок за отсутствие — самый щедрый. Рыбки довольны.</p><div class="cardfoot"><span class="price">ур. 3</span><button class="buy owned" disabled>Максимум</button></div></article>';
+$('#upShop').innerHTML=up}
+/* ==== Покупки ==== */
+$('#shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+if(b.dataset.buyf){const sp=spById(b.dataset.buyf),p=fishPrice(sp);if(S.coins<p||S.fish.length>=MAXFISH)return;S.coins-=p;S.fish.push(sp.id);spawnFish(sp.id);toast(sp.name+' поплыла в аквариум!')}
+else if(b.dataset.buyd){const d=dcById(b.dataset.buyd);if(S.coins<d.price||S.decor.includes(d.id))return;S.coins-=d.price;S.decor.push(d.id);addDecor(d.id);toast(d.name+' теперь стоит на дне')}
+else if(b.dataset.buya){const nx=S.auto+1;if(nx>3)return;const a=AUTO[nx];if(S.coins<a.price)return;S.coins-=a.price;S.auto=nx;autoAcc=0;toast('Автокормушка установлена: '+a.sub)}
+else return;
+renderShop();renderStats();renderCoins();save()});
+/* ==== Кормление: кнопка, вода, клавиатура ==== */
+$('#feedBtn').addEventListener('click',()=>feed(6));
+tank.addEventListener('pointerdown',e=>{const r=tank.getBoundingClientRect();feed(3,(e.clientX-r.left)/r.width)});
+tank.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();feed(6)}});
+/* ==== Диалоги, сброс, футер ==== */
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
+$('#privacyBtn').addEventListener('click',()=>$('#privacyDlg').showModal());
+$('#resetBtn').addEventListener('click',()=>$('#resetDlg').showModal());
+$('#resetYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}S={coins:25,xp:0,lvl:1,fed:0,earned:0,fish:['puzirik','puzirik','klyukva'],decor:[],auto:0,last:Date.now(),born:Date.now()};FISH.splice(0).forEach(f=>f.el.remove());decorL.innerHTML='';flakeL.querySelectorAll('.flake').forEach(x=>x.remove());FLAKES.length=0;spawnFish('puzirik');spawnFish('puzirik');spawnFish('klyukva');$('#resetDlg').close();renderAll();save();toast('Новый аквариум! Стайка уже плавает')});
+$('#year').textContent=new Date().getFullYear();
+function renderAll(){renderCoins();renderStats();renderShop()}
+/* ==== Запуск ==== */
+S.decor.forEach(addDecor);S.fish.forEach(spawnFish);measure();renderAll();startLoop();save();
+})();
+</script></body></html>

@@ -1,0 +1,48 @@
+{
+  "name": "Timeweb CDN (query-session)",
+  "version": 3,
+  "notes": "v3: у конкурентов транспорта по TW нет (только режимы: packet-up «через POST» / stream-up «через GET» — stream-up как запаска при обрывах). Наш проверенный гайд-транспорт сохранён, путь закастомлен. TW рвёт потоковые сессии — при обрывах снизить scMaxEachPostBytes.",
+  "xhttp": {
+    "mode": "packet-up",
+    "path": "/api/v2/codec.ts",
+    "uplinkHTTPMethod": "GET",
+    "uplinkDataPlacement": "body",
+    "noSSEHeader": true,
+    "noGRPCHeader": true,
+    "seqPlacement": "query",
+    "seqKey": "offset",
+    "sessionPlacement": "query",
+    "sessionKey": "auth",
+    "sessionIDPlacement": "query",
+    "sessionIDKey": "auth",
+    "sessionIDLength": "16-32",
+    "sessionIDTable": "",
+    "xPaddingPlacement": "header",
+    "xPaddingHeader": "X-Api-Key",
+    "xPaddingBytes": "50-150",
+    "xPaddingMethod": "tokenish",
+    "xPaddingObfsMode": true,
+    "scMaxBufferedPosts": 100,
+    "scMaxEachPostBytes": 3000000,
+    "scMinPostsIntervalMs": "5-10"
+  },
+  "headers": {
+    "Accept": "video/webm,video/ogg,video/*;q=0.9,application/ogg;q=0.7,audio/*;q=0.6,*/*;q=0.5",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Cookie": "{{cookie}}",
+    "Origin": "{{domain_url}}",
+    "Referer": "{{domain_url}}",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin"
+  },
+  "xmux": {
+    "maxConcurrency": "1"
+  },
+  "host": {
+    "fingerprint": "firefox",
+    "alpn": ["h2", "http/1.1"],
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Beeline CDN (POST-uplink, query-session)",
+  "version": 14,
+  "notes": "v14: транспорт конкурента — аплинк POST+тело, даунлинк GET (на CDN разрешить POST!). Слился с beeline_old (path-session версия упразднена). Схема слеша и Rewrite на CDN — под НОВЫЙ путь. Кука session_id и заголовки — наши.",
+  "xhttp": {
+    "mode": "packet-up",
+    "path": "/api/v2/stream.ts",
+    "uplinkHTTPMethod": "POST",
+    "uplinkDataPlacement": "body",
+    "noSSEHeader": true,
+    "scMaxEachPostBytes": "500000-1000000",
+    "scMinPostsIntervalMs": "50-150",
+    "scStreamUpServerSecs": "60-180",
+    "seqPlacement": "query",
+    "seqKey": "offset",
+    "sessionPlacement": "query",
+    "sessionKey": "auth",
+    "sessionIDPlacement": "query",
+    "sessionIDKey": "auth",
+    "sessionIDLength": "16-32",
+    "xPaddingPlacement": "header",
+    "xPaddingHeader": "X-Api-Key",
+    "xPaddingBytes": "16-64",
+    "xPaddingMethod": "tokenish",
+    "xPaddingObfsMode": true
+  },
+  "headers": {
+    "Accept": "*/*",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Cookie": "{{cookie}}",
+    "Origin": "{{domain_url}}",
+    "Referer": "{{domain_url}}",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin"
+  },
+  "xmux": {
+    "cMaxReuseTimes": "0",
+    "maxConcurrency": "1",
+    "hKeepAlivePeriod": 30,
+    "hMaxRequestTimes": "100-200",
+    "hMaxReusableSecs": "900-1800"
+  },
+  "host": {
+    "fingerprint": "firefox",
+    "alpn": [
+      "h2",
+      "http/1.1"
+    ],
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0"
+  }
+}

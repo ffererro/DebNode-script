@@ -1,0 +1,49 @@
+{
+  "name": "Yandex Cloud CDN (header-uplink X-Data)",
+  "version": 9,
+  "notes": "v9 (эмпирика 27.11, нода pl01): ОБРЫВЫ ЛЕЧАТСЯ ПУЛОМ — xmux maxConnections '3' вместо maxConcurrency: эдж Яндекса рвёт активный origin-GET в случайный момент (105–960с, HAProxy CD--; эдж→origin ходит по HTTP/1.1), в режиме пула стримы раскиданы по нескольким соединениям и переживают смерть одного — радио 2×900/900с без обрыва (на concurrency 8-16 рвалось на 337/462/962с; ротация hMaxReusableSecs НЕ лечит — xmux не мигрирует активный стрим). maxConnections и maxConcurrency взаимоисключающие (конфиг с обоими не стартует). Посты 32768: аплинг стабильнее/быстрее (dl 0.85–3.5МБ/с через RU-точку, up до 318КБ/с), 49152 нестабилен, интервал 0 хуже 2мс. v8: транспорт конкурента — аплинк GET без тела, данные в X-Data (тело Яндекс режет 413), serverMaxHeaderBytes 65536 (под него поднят tune.bufsize HAProxy). Сессия — path-session (дефолт Xray), путь каталог-стиль. Кука+заголовки наши. CDN: кэш ВСЁ выкл. Серверная сторона ноды должна принимать посты 32К (scMaxEachPostBytes >= 32768).",
+  "xhttp": {
+    "mode": "packet-up",
+    "path": "/media/v9/live/",
+    "uplinkHTTPMethod": "GET",
+    "uplinkDataPlacement": "header",
+    "uplinkDataKey": "X-Data",
+    "serverMaxHeaderBytes": 65536,
+    "scMaxEachPostBytes": 32768,
+    "scMinPostsIntervalMs": 2,
+    "scMaxBufferedPosts": 120,
+    "scMaxConcurrentPosts": 2,
+    "sessionIDTable": "Base62",
+    "sessionIDLength": "16-32",
+    "xPaddingPlacement": "queryInHeader",
+    "xPaddingKey": "_dc",
+    "xPaddingHeader": "X-Cache",
+    "xPaddingBytes": "48-300",
+    "xPaddingMethod": "tokenish",
+    "xPaddingObfsMode": true,
+    "noSSEHeader": false
+  },
+  "headers": {
+    "Accept": "*/*",
+    "Cookie": "{{cookie}}",
+    "Origin": "{{domain_url}}",
+    "Referer": "{{domain_url}}",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7"
+  },
+  "xmux": {
+    "maxConnections": "3",
+    "cMaxReuseTimes": "128-256",
+    "hKeepAlivePeriod": 45,
+    "hMaxRequestTimes": "600-900",
+    "hMaxReusableSecs": "1800-3000"
+  },
+  "host": {
+    "fingerprint": "firefox",
+    "alpn": ["h2", "http/1.1"],
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0"
+  }
+}

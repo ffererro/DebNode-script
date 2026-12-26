@@ -1,0 +1,10 @@
+# Версии пресетов (формат: <имя> <версия>). Пункт «Обновить» сверяет с локальной копией.
+# stormwall выселен в WAF-категорию (dist/waf/) — WAF-провайдеры не CDN-пресеты.
+# beeline_old и selectel_v2 слиты в основные пресеты (v14/v4), mts восстановлен (v4).
+yandex 9
+selectel 4
+mts 4
+beeline 14
+vk 6
+timeweb 3
+beget 1

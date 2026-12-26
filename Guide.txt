@@ -1,0 +1,243 @@
+ПОДРОБНЫЙ ГАЙД: КАК ЗАГРУЗИТЬ DEBNODE-SCRIPT НА GITHUB
+
+Целевой аккаунт: ffererro
+Название репозитория: DebNode-script
+Папка на компьютере: /home/user/Рабочий стол/Aperture Node installer
+
+Этот гайд рассчитан на Linux/Debian-подобный компьютер. Если папка у тебя
+лежит в другом месте, замени путь в команде cd на свой.
+
+ВАЖНО ПРО ДОСТУП
+----------------
+Для запуска установщика на сервере без GitHub-токена репозиторий нужно сделать
+Public (публичным). Тогда код смогут читать и скачивать все. Private (закрытый)
+репозиторий не будет доступен команде curl на чистом сервере без отдельной
+настройки авторизации.
+
+Пункт «Яндекс CDN» сохранён с прежним поведением и продолжит обращаться к
+настроенному в исходном модуле API. Автоматический перенос этого API отложен.
+
+1. СОЗДАЙ ПУСТОЙ РЕПОЗИТОРИЙ
+----------------------------
+
+1) В браузере войди именно в аккаунт GitHub ffererro.
+2) Открой https://github.com/new
+3) В Owner выбери ffererro.
+4) В Repository name введи DebNode-script.
+5) Выбери Public.
+6) Не включай Add a README file, Add .gitignore и Choose a license: локальная
+   папка уже содержит эти файлы, а пустой репозиторий позволит отправить первый
+   commit без конфликта историй.
+7) Нажми Create repository.
+
+После создания оставь страницу открытой. Адрес должен выглядеть так:
+https://github.com/ffererro/DebNode-script
+
+2. УСТАНОВИ GIT И GITHUB CLI
+----------------------------
+
+Открой терминал на компьютере, где находится папка «Aperture Node installer».
+Проверь, установлены ли инструменты:
+
+  git --version
+  gh --version
+
+Если Git уже отвечает номером версии, повторно ставить его не нужно. Если
+команда gh показывает номер версии, перейди к разделу 3.
+
+На Debian/Ubuntu поставь официальный GitHub CLI так:
+
+  sudo apt update
+  sudo apt install -y wget ca-certificates
+  sudo install -d -m 755 /etc/apt/keyrings
+  wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg >/dev/null
+  sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg
+  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
+  sudo apt update
+  sudo apt install -y gh
+
+Проверь установку:
+
+  gh --version
+
+3. ВОЙДИ В GITHUB ИЗ ТЕРМИНАЛА
+------------------------------
+
+Выполни:
+
+  gh auth login
+
+В меню выбери:
+- GitHub.com;
+- HTTPS;
+- подтверждение использования GitHub CLI для Git-учётных данных — Yes;
+- вход через браузер или код устройства, как предложит программа.
+
+В браузере подтверди вход в аккаунт ffererro. Пароль, одноразовый код и токен
+не записывай в команды и никому не отправляй. Проверить вход можно командой:
+
+  gh auth status
+
+Если увидишь, что авторизован другой аккаунт, переключи его командой
+`gh auth switch`, выбрав ffererro, затем снова проверь `gh auth status`.
+
+4. ПОДГОТОВЬ ПАПКУ И ПРОСМОТРИ ФАЙЛЫ
+------------------------------------
+
+Перейди в папку проекта:
+
+  cd "/home/user/Рабочий стол/Aperture Node installer"
+
+Убедись, что терминал находится в правильной папке:
+
+  pwd
+  ls -la
+
+В списке должны быть `m.sh`, папки `lib`, `stage`, `presets`, `decoys`, а
+также `README.md`, `Guide.txt`, `.gitignore` и `UPSTREAMS.md`.
+
+Инициализируй локальную Git-историю:
+
+  git init -b main
+
+Git должен знать имя и email автора коммитов. Укажи свои данные; email можно
+посмотреть в настройках GitHub → Settings → Emails. Эти команды задают имя и
+email только для этого проекта:
+
+  git config user.name "Твоё имя"
+  git config user.email "твой_email_или_GitHub_noreply"
+
+Например, замени текст внутри кавычек своими значениями. Не присылай эти данные
+в чат, если не хочешь.
+
+5. ДОБАВЬ ФАЙЛЫ И ПРОВЕРЬ, ЧТО ПОПАДЁТ В GITHUB
+-----------------------------------------------
+
+Добавь содержимое папки в подготовку коммита:
+
+  git add -A
+
+До коммита просмотри полный список и размер изменений:
+
+  git status --short
+  git diff --cached --name-only
+  git diff --cached --stat
+
+Убедись, что список содержит ожидаемые файлы скрипта и документации. Не должно
+быть личных паролей, токенов, SSH-ключей, файлов `.env` или конфигурации твоего
+сервера. `.gitignore` исключает типовые `.env`, `*.key`, `*.pem`, а также
+архив `mask/streamhub-site.tar.xz`; всё равно проверь список вручную.
+
+Если в staged-список случайно попал секретный файл, не делай commit. Убери его
+из подготовки командой:
+
+  git restore --staged ПУТЬ_К_ФАЙЛУ
+
+После этого добавь этот путь в `.gitignore` и проверь список ещё раз.
+
+6. СОЗДАЙ ПЕРВЫЙ COMMIT И ОТПРАВЬ ЕГО
+-------------------------------------
+
+Когда список файлов проверен, выполни:
+
+  git commit -m "Initial DebNode-script"
+  git remote add origin https://github.com/ffererro/DebNode-script.git
+  git remote -v
+  git push -u origin main
+
+При запросе авторизации GitHub CLI открой страницу подтверждения и войди в
+аккаунт ffererro. GitHub не принимает обычный пароль аккаунта как пароль для
+`git push`; авторизуйся через GitHub CLI, как в разделе 3.
+
+После успешного push проверь:
+
+  git status -sb
+  git log -1 --oneline
+
+В `git status -sb` ожидается ветка `main`, связанная с `origin/main`, без
+сообщения о незагруженных коммитах. Открой
+https://github.com/ffererro/DebNode-script и проверь, что видны `m.sh`, папки
+модулей и README.
+
+7. ПРОВЕРЬ ССЫЛКУ УСТАНОВЩИКА
+----------------------------
+
+После push файл установщика должен открываться по адресу:
+
+  https://raw.githubusercontent.com/ffererro/DebNode-script/main/m.sh
+
+Его можно открыть в браузере. На новом Debian-сервере, после установки curl,
+запускай так:
+
+  apt-get update && apt-get install -y curl ca-certificates
+  bash <(curl -fLsS --proto '=https' --proto-redir '=https' https://raw.githubusercontent.com/ffererro/DebNode-script/main/m.sh)
+
+Запускай эту команду на целевом VPS, а не в папке проекта на компьютере.
+Модули установщика также будут скачиваться из `ffererro/DebNode-script`.
+
+8. КАК ОТПРАВЛЯТЬ ПОСЛЕДУЮЩИЕ ИЗМЕНЕНИЯ
+--------------------------------------
+
+После редактирования файлов снова открой терминал в папке проекта и посмотри,
+что изменилось:
+
+  cd "/home/user/Рабочий стол/Aperture Node installer"
+  git status --short
+  git add -A
+  git diff --cached --name-only
+  git diff --cached --stat
+
+Если список правильный, создай коммит и отправь его:
+
+  git commit -m "Кратко опиши изменение"
+  git push
+
+Например: `git commit -m "Update installation guide"`. Если Git сообщает
+`nothing to commit`, новых сохранённых изменений нет.
+
+9. ЧАСТЫЕ ОШИБКИ
+----------------
+
+`gh: command not found`
+  GitHub CLI не установлен. Повтори раздел 2.
+
+`Author identity unknown`
+  Задай `git config user.name` и `git config user.email` из раздела 4.
+
+`remote origin already exists`
+  Посмотри адрес командой `git remote -v`. Если это не тот адрес, исправь его:
+  `git remote set-url origin https://github.com/ffererro/DebNode-script.git`
+
+`Repository not found` или `Permission denied`
+  Проверь адрес репозитория, что вошёл как ffererro, и что у аккаунта есть права
+  на этот репозиторий. Адрес проверь командой `git remote -v`.
+
+`src refspec main does not match any`
+  Сначала должен существовать хотя бы один commit. Повтори разделы 5 и 6.
+
+`rejected` / `non-fast-forward`
+  Обычно в созданном на GitHub репозитории уже есть README или другой commit.
+  Не используй `git push --force`. Сначала остановись и проверь страницу
+  репозитория и вывод `git status -sb`; для пустого репозитория такой ошибки
+  быть не должно.
+
+10. БОЛЬШОЙ АРХИВ И СОХРАНИВШИЕСЯ ВНЕШНИЕ ЗАВИСИМОСТИ
+-----------------------------------------------------
+
+Обычный push не содержит архив StreamHub около 474 MB: он специально исключён
+из Git. Если нужна именно эта маска, после push её можно отдельно загрузить в
+GitHub Release командой из папки проекта:
+
+  bash scripts/bootstrap_release_assets.sh ffererro DebNode-script runtime-assets-v1
+
+Для команды нужны curl, GitHub CLI, выполненный `gh auth login` и свободное
+место на диске. Скрипт один раз скачивает архив с прежнего хоста и загружает
+его в Release твоего репозитория. Поэтому перенос этого архива пока не полностью
+независим от прежнего хоста. Другие оставшиеся внешние адреса описаны в
+`UPSTREAMS.md`.
+
+ОФИЦИАЛЬНЫЕ СПРАВКИ GITHUB
+--------------------------
+Создание репозитория: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+Вход через GitHub CLI: https://docs.github.com/en/github-cli/github-cli/quickstart
+Установка GitHub CLI на Linux: https://github.com/cli/cli/blob/trunk/docs/install_linux.md

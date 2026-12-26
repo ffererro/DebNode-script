@@ -1,0 +1,19 @@
+# временные и системные
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+__pycache__/
+node_modules/
+.venv/
+venv/
+
+# секреты
+.env
+*.key
+*.pem
+
+# крупные архивы (их — в Release, не в git)
+*.tar.gz
+*.zip
+mask/*.tar.gz

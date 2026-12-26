@@ -1,0 +1,51 @@
+{
+  "name": "VK CDN (HEAD-uplink, video camouflage)",
+  "version": 6,
+  "notes": "v6 (эмпирика 24.10, харнесс с повторами): посты 24576-32768 (аплинк x1.8: 231→413КБ/с; 32768-49152 нестабилен по даунлинку — упирается в tune.bufsize 65536 HAProxy, 51200+ ломается), интервал 5-10мс (0 и 30-50 режут аплинк до 140-200). Остальное проверено-нейтрально: xmux 4 держит 4+2 параллельных (1/2/8/16 без разницы на секвенциальных), chunk 3000-4000 и buffered 64 — в шуме, xPaddingBytes СИНХРОНЕН серверу (клиент 8-16 при сервере 1-4 рвёт сессию; менять только с двух сторон). VK CDN щедёр: заголовки до 16КБ и 16 чанков проходят, 50 паралл./100 новых коннектов — 0 потерь, 10МБ-стрим 5.6МБ/с не рвётся. v5: ключ аплинка X-Seg-Data — VK CDN РЕЖЕТ заголовки X-Data-* на edge. Слеш VK не режет (rewrite не нужен). CDN: кэш выкл, методы GET/HEAD (OPTIONS задизейблен), CORS ACAO '*', ALPN h2. Юзеры панели должны быть в internal-squad с inbound.",
+  "xhttp": {
+    "mode": "packet-up",
+    "path": "/video/v4/segments.ts",
+    "uplinkHTTPMethod": "HEAD",
+    "uplinkDataPlacement": "header",
+    "uplinkDataKey": "X-Seg-Data",
+    "uplinkChunkSize": "3000-4000",
+    "serverMaxHeaderBytes": 262144,
+    "seqPlacement": "query",
+    "seqKey": "chunk_id",
+    "sessionIDTable": "Base62",
+    "sessionIDLength": "4-8",
+    "sessionIDPlacement": "query",
+    "sessionIDKey": "auth",
+    "xPaddingPlacement": "query",
+    "xPaddingKey": "pid",
+    "xPaddingBytes": "1-4",
+    "xPaddingMethod": "tokenish",
+    "xPaddingObfsMode": true,
+    "scMaxBufferedPosts": 64,
+    "scMaxEachPostBytes": "24576-32768",
+    "scMinPostsIntervalMs": "5-10",
+    "scDownlinkFrameHeader": "X-Playback-Session-Id"
+  },
+  "headers": {
+    "Accept": "*/*",
+    "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Cookie": "{{cookie}}",
+    "Origin": "{{domain_url}}",
+    "Referer": "{{domain_url}}",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0",
+    "Sec-Fetch-Dest": "empty",
+    "Sec-Fetch-Mode": "cors",
+    "Sec-Fetch-Site": "same-origin"
+  },
+  "xmux": {
+    "maxConcurrency": "4",
+    "maxConnections": "0",
+    "cMaxReuseTimes": "32",
+    "hKeepAlivePeriod": 30
+  },
+  "host": {
+    "fingerprint": "firefox",
+    "alpn": ["h2"],
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0"
+  }
+}
